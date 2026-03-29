@@ -1,0 +1,15 @@
+.build/
+.swiftpm/
+DerivedData/
+.DS_Store
+output/*
+!output/debug/
+!output/csv/
+!output/debug/.gitkeep
+!output/csv/.gitkeep
+output/debug/*
+output/csv/*
+fixtures/input/*
+!fixtures/input/.gitkeep
+.vscode/
+lmstudio-mcp.log

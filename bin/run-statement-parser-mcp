@@ -1,0 +1,25 @@
+#!/bin/zsh
+
+set -euo pipefail
+
+SCRIPT_DIR=${0:A:h}
+REPO_ROOT=${SCRIPT_DIR:h}
+LOG="$REPO_ROOT/lmstudio-mcp.log"
+
+{
+  echo "-----"
+  date
+  echo "PWD before cd: $PWD"
+  echo "argv0: $0"
+  echo "repo root: $REPO_ROOT"
+  echo "PATH: $PATH"
+} >> "$LOG" 2>&1
+
+cd "$REPO_ROOT"
+
+# Enable MCP tracing only when needed while debugging LM Studio startup.
+# export STATEMENT_PARSER_MCP_TRACE=1
+
+# Keep stdout attached to LM Studio for the MCP protocol stream.
+# Send only diagnostics to the local log file.
+exec "$REPO_ROOT/.build/debug/statement-parser-mcp" 2>> "$LOG"
